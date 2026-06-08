@@ -1,0 +1,47 @@
+{
+  "name": "Restaurant",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "cuisine": {
+      "type": "string"
+    },
+    "rating": {
+      "type": "number"
+    },
+    "price_range": {
+      "type": "string",
+      "enum": [
+        "$",
+        "$$",
+        "$$$",
+        "$$$$"
+      ]
+    },
+    "delivery_time": {
+      "type": "string"
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "is_open": {
+      "type": "boolean",
+      "default": true
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Breakfast",
+        "Lunch",
+        "Supper",
+        "Fast Food",
+        "Nearby"
+      ]
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

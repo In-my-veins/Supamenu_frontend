@@ -1,0 +1,52 @@
+{
+  "name": "MenuItem",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "price": {
+      "type": "number"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Breakfast",
+        "Lunch",
+        "Supper",
+        "Drinks",
+        "Desserts",
+        "Specials"
+      ]
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "rating": {
+      "type": "number"
+    },
+    "is_available": {
+      "type": "boolean",
+      "default": true
+    },
+    "is_vegetarian": {
+      "type": "boolean",
+      "default": false
+    },
+    "restaurant_name": {
+      "type": "string"
+    },
+    "orders_count": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "name",
+    "price",
+    "category"
+  ]
+}

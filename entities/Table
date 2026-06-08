@@ -1,0 +1,31 @@
+{
+  "name": "Table",
+  "type": "object",
+  "properties": {
+    "table_number": {
+      "type": "number"
+    },
+    "capacity": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "available",
+        "reserved",
+        "occupied"
+      ],
+      "default": "available"
+    },
+    "location": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "table_number",
+    "capacity"
+  ]
+}

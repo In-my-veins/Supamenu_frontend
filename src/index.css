@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-background: hsl(90 15% 8%);
+  --color-foreground: hsl(60 10% 95%);
+  --color-card: hsl(90 12% 11%);
+  --color-card-foreground: hsl(60 10% 95%);
+  --color-popover: hsl(90 12% 11%);
+  --color-popover-foreground: hsl(60 10% 95%);
+  --color-primary: hsl(38 90% 54%);
+  --color-primary-foreground: hsl(0 0% 5%);
+  --color-secondary: hsl(90 10% 16%);
+  --color-secondary-foreground: hsl(60 10% 90%);
+  --color-muted: hsl(90 8% 14%);
+  --color-muted-foreground: hsl(60 5% 55%);
+  --color-accent: hsl(90 10% 18%);
+  --color-accent-foreground: hsl(60 10% 90%);
+  --color-destructive: hsl(0 72% 51%);
+  --color-destructive-foreground: hsl(0 0% 98%);
+  --color-border: hsl(90 8% 18%);
+  --color-input: hsl(90 8% 14%);
+  --color-ring: hsl(38 90% 54%);
+  --radius-radius: 0.5rem;
+  
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-display: 'Playfair Display', serif;
+  --font-mono: ui-monospace, monospace;
+
+  /* Flavoro custom tokens */
+  --color-flavoro-gold: hsl(38 90% 54%);
+  --color-flavoro-dark: hsl(90 15% 8%);
+  --color-flavoro-card: hsl(90 12% 11%);
+  --color-flavoro-card2: hsl(90 10% 14%);
+  --color-flavoro-border: hsl(90 8% 20%);
+  --color-flavoro-green: hsl(145 50% 42%);
+  --color-flavoro-green-dim: hsl(145 30% 30%);
+
+  --color-sidebar-background: hsl(90 15% 9%);
+  --color-sidebar-foreground: hsl(60 10% 85%);
+  --color-sidebar-primary: hsl(38 90% 54%);
+  --color-sidebar-primary-foreground: hsl(0 0% 5%);
+  --color-sidebar-accent: hsl(90 10% 14%);
+  --color-sidebar-accent-foreground: hsl(60 10% 90%);
+  --color-sidebar-border: hsl(90 8% 18%);
+  --color-sidebar-ring: hsl(38 90% 54%);
+}
+
+@utility border-border {
+  border-color: var(--color-border);
+}
+
+@utility outline-ring\/50 {
+  outline-color: color-mix(in srgb, var(--color-ring) 50%, transparent);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Flavoro custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+.flavoro-gold { color: var(--color-flavoro-gold); }
+.flavoro-gold-bg { background-color: var(--color-flavoro-gold); }
+.flavoro-card { background-color: var(--color-flavoro-card); }
+.flavoro-card2 { background-color: var(--color-flavoro-card2); }
+
+/* Gold button */
+.btn-gold {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.btn-gold:hover {
+  opacity: 0.9;
+}
+
+/* Status badges */
+.status-preparing { @apply bg-amber-500/20 text-amber-400 border border-amber-500/30; }
+.status-delivered { @apply bg-green-500/20 text-green-400 border border-green-500/30; }
+.status-cancelled { @apply bg-red-500/20 text-red-400 border border-red-500/30; }
+.status-transit { @apply bg-blue-500/20 text-blue-400 border border-blue-500/30; }
+.status-pending { @apply bg-gray-500/20 text-gray-400 border border-gray-500/30; }
